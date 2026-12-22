@@ -12,7 +12,8 @@
 .record>:first-child{text-align:left;overflow-wrap:anywhere}
 .record small{letter-spacing:.4px}.record b{color:#386323}
 dialog{overflow-wrap:anywhere}.badge{flex-shrink:0}
-</style>
+.callout{padding:18px;background:#142c31;color:white;border-radius:14px;overflow-wrap:anywhere}.callout h2{margin:10px 0;font-size:24px}.callout small{color:#c2fb4c}.callout button{color:#142c31}.callout .decline{width:100%;margin-top:10px}.callout .hint{color:#dae6e1}section p{overflow-wrap:anywhere}
+.choice{width:100%;text-align:left;margin:8px 0;overflow-wrap:anywhere}.chosen{background:#e4f8c4;border-color:#86b23a}.choice b{flex-shrink:0}.choice:disabled{opacity:.65}</style>
 <header><div class=bar><div class=brand><svg width="36" height="36" viewBox="0 0 40 40"><circle fill="#bafb49" cx="20" cy="20" r="19"/><g fill="#11272c"><circle cx="13" cy="12" r="4"/><circle cx="26" cy="10" r="3"/><circle cx="23" cy="23" r="5"/><circle cx="8" cy="25" r="3"/><circle cx="17" cy="34" r="2.5"/><circle cx="34" cy="20" r="2"/></g></svg>Rally</div><nav></nav><button class=help onclick="rules()">ⓘ &nbsp; Rules</button></div></header>
 <main><div class=hero>
 <svg viewBox="0 0 460 210" fill="none" aria-hidden="true">
@@ -35,7 +36,7 @@ const btn=(t,a,c='',off=false)=>`<button class="${c}" onclick="${a}" ${off?'disa
 const row=(a,b,c='')=>`<div class="row ${c}">${a}${b}</div>`
 const title=(i,t)=>`<h2>${icon(i)} ${t}</h2>`
 function show(t,body,action,label){modal.innerHTML='<h2>'+t+'</h2>'+body+row(btn(action?'Cancel':'Close','modal.close()'),action?btn(label,'modal.close();'+action,'dark'):'');modal.showModal()}
-function rules(){show('Challenge Court rules','<ul><li>Register at least five fixed pairs in playing order. The first two start on court.</li><li>Choose Team A wins or Team B wins to record a result without a score, or tap the scorecards to track points. Every rally scores one point. Use the selected target and winning margin throughout.</li><li>The winner stays. The losing pair loses its streak and goes to the back of the queue.</li><li>Use Skip to move an unavailable waiting pair to the back without a loss. If only one pair is waiting, Skip puts them behind the loser for one game.</li><li>History keeps total wins and losses for this tournament, including playoffs. Only qualifying streaks count toward a seed.</li><li>Four consecutive wins qualify a pair. They leave the rotation and the next two pairs play.</li><li>After four qualifiers, play #1 vs #4, then #2 vs #3. The two winners play the final.</li></ul>')}
+function rules(){show('Challenge Court rules','<ul><li>Register at least five fixed pairs in playing order. Choose Team A and Team B manually for Game 1 and again whenever a pair qualifies and two new pairs are needed. Select only available pairs.</li><li>Choose Team A wins or Team B wins to record a result without a score, or tap the scorecards to track points. Every rally scores one point. Use the selected target and winning margin throughout.</li><li>The winner stays. The losing pair loses its streak and goes to the back of the queue.</li><li>After each qualifying game, confirm each incoming pair. Not available sends them to the back without a loss. Scoring waits until both sides are ready.</li><li>Use Skip to move an unavailable waiting pair to the back without a loss. If only one pair is waiting, Skip puts them behind the loser for one game.</li><li>History keeps total wins and losses for this tournament, including playoffs. Only qualifying streaks count toward a seed.</li><li>Four consecutive wins qualify a pair. They leave the rotation. Choose two available pairs from the queue for the next qualifying game.</li><li>After four qualifiers, play #1 vs #4, then #2 vs #3. The two winners play the final.</li></ul>')}
 function setup(){
 const options=(key,arr)=>'<div class=opts>'+arr.map(n=>btn(n,`d.${key}=${n};render()`,d[key]==n?'sel':'')).join('')+'</div>'
 return `<div class=grid><section>${row(title(0,'Register pairs'),'<span class=badge>'+d.pairs.length+' pairs</span>')}<p>Enter at least 5 pairs in playing order.</p>
@@ -49,9 +50,34 @@ const seen=new Set(),full=[]
 for(const p of d.pairs){if(p.every(s=>!s.trim()))continue
 for(const s of p){let key=s.trim().toLowerCase();if(!key||seen.has(key))return show('Check player names','<p>Complete each pair and give every player a unique name or nickname.</p>');seen.add(key)}full.push(p)}
 if(full.length<5)return show('More pairs needed','<p>Enter at least 5 complete pairs so the fourth qualifier has an opponent.</p>')
-d.pairs=full;d.active=true;render()}
+d.pairs=full;d.active=true;d.picks=[];d.checks=[];d.legacyCount=0;render()}
 function state(games=d.games,skips=d.skips||[]){
 const stats=d.pairs.map(()=>({w:0,l:0,best:0}))
+function checkQueue(){
+ const last=log.at(-1)
+ if(seeds.length===4||!d.active)return null
+ if(!last||seeds.includes(last.w)){
+  const selected=d.picks?.[log.length]
+  if(!selected)return log.length<(d.legacyCount||0)?null:{manual:true,queue:q.slice()}
+  q=selected.concat(q.filter(id=>!selected.includes(id)))
+  return null
+ }
+ const slots=[1-q.indexOf(last.w)]
+ const actions=d.checks?.[log.length]||[]
+ for(const available of actions){
+  if(!slots.length)break
+  if(available)slots.shift()
+  else{
+   const index=slots[0]
+   const id=q[index]
+   if(q.length>2 && slots.length===1){q[index]=q.splice(2,1)[0];q.push(id)}
+   
+  }
+ }
+ if(!slots.length)return null
+ const queue=slots.map(i=>q[i]).concat(q.slice(2))
+ return {queue,slot:slots[0],ready:slots.length===1?q[1-slots[0]]:null,actions}
+}
 function rotate(){
  if(seeds.length===4)return
  for(const id of skips[log.length]||[]){
@@ -63,6 +89,7 @@ let q=d.active?d.pairs.map((_,i)=>i):[],seeds=[],wins=d.pairs.map(()=>0),ko=[],l
 function court(){return seeds.length<4?q.slice(0,2):ko.length===0?[seeds[0],seeds[3]]:ko.length===1?[seeds[1],seeds[2]]:[ko[0],ko[1]]}
 function stage(){return seeds.length<4?'Qualifying round':['Semifinal 1','Semifinal 2','Final','Champion'][ko.length]}
 for(let result of games){
+checkQueue()
 rotate()
 const score=Array.isArray(result)?result:null
 const defer=q.length===3 && skips[log.length]?.includes(q[2])
@@ -74,22 +101,23 @@ q.splice(0,2);wins[l]=0;if(defer)q.unshift(l);else q.push(l)
 wins[w]++;stats[w].best=Math.max(stats[w].best,wins[w])
 if(wins[w]===4)seeds.push(w);else q.splice(side,0,w)
 }
+const pending=checkQueue()
 rotate()
-return {stats,q,seeds,wins,ko,log,ids:court(),stage:stage()}}
+return {pending,stats,q,seeds,wins,ko,log,ids:court(),stage:stage()}}
 function tally(){let a=d.points.filter(i=>!i).length;return [a,d.points.length-a]}
 function over([a,b]){return Math.max(a,b)>=d.goal&&Math.abs(a-b)>=d.margin}
-function point(i){if(!over(tally()))d.points.push(i);render()}
+function point(i){if(state().pending)return;if(!over(tally()))d.points.push(i);render()}
 function recordGame(result){
- if(state().ko.length===3)return
+ if(state().pending||state().ko.length===3)return
  d.rallies.push(d.points);d.games.push(result);d.points=[];render();window.scrollTo(0,0)
 }
 function finish(){if(over(tally()))recordGame(tally())}
 function pick(side){
- if(over(tally()))return
+ if(state().pending||over(tally()))return
  const cur=state(), next=state([...d.games,{side}])
  const w=cur.ids[side],l=cur.ids[1-side]
  const note=cur.seeds.length<4?(next.seeds.includes(w)?'Qualified for the semifinals.':'Winner stays on court.'):''
- const upcoming=next.ko.length===3?'Tournament champion':next.stage+' · '+next.ids.map(nameOf).join(' vs ')
+ const upcoming=next.pending?.manual?'Select two available pairs after saving.':next.pending?'Check the next pair’s availability after saving.':next.ko.length===3?'Tournament champion':next.stage+' · '+next.ids.map(nameOf).join(' vs ')
  show('Team '+ 'AB'[side]+' wins?', '<p><b>'+nameOf(w)+'</b> · '+recordText(next.stats[w])+'<br>'+note+'</p><p>'+nameOf(l)+' · '+recordText(next.stats[l])+'</p><p><b>'+upcoming+'</b></p><p>'+(d.points.length?'Partial points will be left out. ':'')+'This saves the winner without a final score.</p>', 'recordGame({side:'+side+'})','Confirm win')
 }
 function recordText(r){return r.w+'–'+r.l+' W–L'}
@@ -109,26 +137,49 @@ function waiting(queue,stats){
  return '<div class=pair><span class=num>'+(j+1)+'</span><div class=wait>'+nameOf(id)+'<span>'+recordText(stats[id])+(deferred?' · Skipping this turn':'')+'</span></div>'+((only&&!deferred)||j<queue.length-1?btn('Skip','skipPair('+id+')'):'')+'</div>'
  }).join('')+(moves.length?btn('↶ Undo skip','d.skips[d.games.length].pop();render()','add'):'')
 }
-function undo(){if(d.skips)d.skips.length=d.games.length;d.games.pop();d.points=d.rallies.pop();render()}
+function undo(){d.legacyCount=Math.min(d.legacyCount||0,d.games.length);d.draft=[];if(d.picks)d.picks.length=d.games.length;if(d.checks)d.checks.length=d.games.length;if(d.skips)d.skips.length=d.games.length;d.games.pop();d.points=d.rallies.pop();render()}
 const list=(ids,n=false)=>ids.map((i,j)=>'<div class=pair><span class=num>'+(n?'#':'')+(j+1)+'</span>'+nameOf(i)+'</div>').join('')
-function live({stats,q,seeds,wins,ko,log,ids,stage}){
-let score=tally(),done=over(score),winner=ids[+(score[1]>score[0])]
-return `<div class=grid><section>${ko.length===3?`<small>Tournament champion</small><h2 class=win>${nameOf(ko[2])}</h2>${btn('View bracket','tab=1;render()','primary')}`:`
-${row(title(2,stage),'<span class=badge>Game '+(log.length+1)+'</span>')}<p>Rally scoring • Play to ${d.goal} • Win by ${d.margin}</p>
-<div class=score>${ids.map((i,j)=>btn(`<small>Team ${"AB"[j]}</small><b>${nameOf(i)}</b><span>${recordText(stats[i])}</span>${seeds.length<4?'<span>'+wins[i]+' / 4 straight wins</span>':''}<strong>${score[j]}</strong><span>${done?(winner===i?'Winner':'Game over'):'＋ Point'}</span>`,'point('+j+')','',done)).join('')}</div>
- ${done?'':'<div class=pick>'+btn('Team A wins','pick(0)')+btn('Team B wins','pick(1)')+'</div>'}
-${row(btn('↶ Undo point' ,'d.points.pop();render()','',!d.points.length),done?'<b class=win>Game won</b>':'<small>Tap to score</small>')}
-${done?btn('Confirm win '+icon(5),'finish()','primary'):''}`}
-${log.length&&!d.points.length?btn('Reopen last game', "show('Reopen last game?', '<p>Restore the previous matchup and points. This also reverses skips made since that game.</p>', 'undo()', 'Reopen')",'add'):''}
-</section><div>${seeds.length<4?'<section>'+title(0,'Up next')+ (waiting(q.slice(2),stats)||'<p>Both remaining pairs are on court.</p>')+'</section>':''}<section>${row(title(3,'Qualified'),'<b>'+seeds.length+' / 4</b>')}${list(seeds,true)}${btn('View bracket','tab=1;render()','add')}</section></div></div>`}
-function bracket({seeds,ko,log}){
-let matches=log.filter(x=>x.stage!=='Qualifying round')
-return '<div class=grid><div>'+[[0,3],[1,2],[0,1]].map((pair,j)=>'<section>'+title(3,['Semifinal 1','Semifinal 2','Final'][j])+pair.map((k,l)=>{let id=(j===2?ko:seeds)[k];return row('<span>'+(j===2?'SF ':'#')+(k+1)+' &nbsp; '+(id==null?(j===2?'Winner':'Pending'):nameOf(id))+'</span>','<b>'+(matches[j]?.score?.[l]??(matches[j]?(matches[j].w===id?'W':'L'):null)??'–')+'</b>','line '+(id!=null&&ko[j]===id?'win':''))}).join('')+'</section>').join('')+'</div><section><small>Champion</small><h2 class=win>'+nameOf(ko[2])+'</h2><p>Seeds follow qualification order. '+seeds.length+' of 4 pairs qualified.</p>'+btn('Back to court','tab=0;render()','primary')+'</section></div>'}
-function historyView({log,stats,wins}){return (d.active?`<section>${title(0,'Team records')}<p>All games count toward W–L. Streak and best show consecutive qualifying wins.</p>
-<div class="record line"><small>Pair</small><small>W–L</small><small>Streak</small><small>Best</small></div>
-${stats.map((r,i)=>`<div class="record line"><span>${nameOf(i)}</span><b>${r.w}–${r.l}</b><span>${wins[i]}</span><span>${r.best}</span></div>`).join('')}</section>`:'')+'<section>' +title(4,'Match history')+(log.length?log.map(({stage,ids,w,score},j)=>`<div class=line><small>Game ${j+1} · ${stage}</small><div class=history style="margin-top:10px"><span>${w===ids[0]?'✓ ':''}${nameOf(ids[0])}</span><b>${score?score.join(' – '):(w===ids[0]?'W – L':'L – W')}</b><span>${nameOf(ids[1])}${w===ids[1]?' ✓':''}</span></div></div>`).reverse().join(''):'<p>Confirmed games will appear here.</p>')+(d.active?btn('New tournament',"show('Start over?', '<p>This clears the scores, bracket and history. Player names stay editable.</p>', 'd={...fresh(),pairs:d.pairs};tab=0;render()', 'Start over')",'add'):'')+'</section>'}
-function render(){persist();document.querySelector('nav').innerHTML=['Court','Bracket','History'].map((t,i)=>btn(icon(i+2)+t,'tab='+i+';render()',tab===i?'active':'')).join('')
-app.innerHTML=[d.active?live:setup,bracket,historyView][tab](state())}
-render()
-
-</script></html>
+function answerQueue(n,id,available){
+ const p=state().pending
+ if(n!==d.games.length||!p||p.manual||p.queue[0]!==id||(!available&&p.queue.length===1))return
+ d.checks??=[];d.checks[n]??=[];d.checks[n].push(available)
+ render()
+}
+function choosePair(id){
+ const p=state().pending
+ if(!p?.manual||!p.queue.includes(id))return
+ const a=d.draft??=[]
+ if(a.includes(id))a.splice(a.indexOf(id),1)
+ else if(a.length<2)a.push(id)
+ render()
+}
+function beginGame(){
+ const p=state().pending,a=d.draft||[]
+ if(!p?.manual||a.length!==2||a[0]===a[1]||!a.every(i=>p.queue.includes(i)))return
+ d.picks??=[];d.picks[d.games.length]=a.slice();d.draft=[]
+ render();window.scrollTo(0,0)
+}
+function selectTeams({pending,log,stats,seeds}){
+ const a=d.draft||[],n=log.length
+ return `<div class=grid><section>
+ ${row(title(0,'Choose two pairs'),'<span class=badge>Game '+(n+1)+'</span>')}
+ ${n?'<p class=win><b>'+nameOf(log.at(-1).w)+'</b> qualified for the semifinals.</p>':''}
+ <p>Tap two available pairs in order for Team A and Team B. Tap again to remove a selection.</p>
+ ${pending.queue.map((id,i)=>{
+ const pos=a.indexOf(id)
+ return btn('<span class=num>'+(i+1)+'</span><span class=wait>'+nameOf(id)+'<span>'+recordText(stats[id])+'</span></span><b>'+(pos<0?'＋':'Team '+'AB'[pos])+'</b>','choosePair('+id+')','choice'+(pos<0?'':' chosen'),pos<0&&a.length===2)
+ }).join('')}
+ ${btn('Start game '+(n+1),'beginGame()','primary',a.length!==2)}
+ ${n?btn('Reopen last game',"show('Reopen last game?', '<p>Undo the last result and pair selection?</p>', 'undo()', 'Reopen')",'add'):btn('Edit pairs','d.active=false;d.draft=[];render()','add')}
+ </section><section>${title(0,'Selected pairs')}${[0,1].map(j=>row('<small>Team '+'AB'[j]+'</small>','<b>'+(a[j]==null?'Select a pair':nameOf(a[j]))+'</b>','line')).join('')}
+ <p>Other pairs keep their queue order.</p>${row(title(3,'Qualified'),'<b>'+seeds.length+' / 4</b>')}${list(seeds,true)}</section></div>`
+}
+function availability({pending,stats,log,seeds}){
+ const {queue,ready,slot,actions}=pending
+ const id=queue[0],n=log.length,last=log.at(-1)
+ const call='answerQueue('+n+','+id+','
+ return `<div class=grid><section>
+ ${row(title(0,'Check availability'),'<span class=badge>Game '+(n+1)+'</span>')}
+ <p>Game ${n} winner · <b>${nameOf(last.w)}</b> (${recordText(stats[last.w])})</p>
+ ${ready==null?'<p>Winner qualified. Confirm both incoming pairs.</p>':'<p class=win>Team '+ 'AB'[1-slot]+' ready · <b>'+nameOf(ready)+'</b></p>'}
+ <div class=callout><small>Next in line · 
