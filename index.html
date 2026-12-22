@@ -1,0 +1,79 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Challenge Court | Rally</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#122328;font:15px Arial,sans-serif}header{background:#102429;color:white}main,.bar{max-width:1130px;margin:auto;padding:0 26px}.bar,nav,.row,h2,button,.brand,.entry,.pair,.tag{display:flex;align-items:center;gap:10px}.bar,.row{justify-content:space-between}.bar{height:74px}.brand{font:bold italic 29px Arial;letter-spacing:-1.6px}svg{flex-shrink:0}button,input,select{font:inherit;color:inherit;border:1px solid #dce1dd;background:white;border-radius:10px;padding:13px;min-width:0}button{cursor:pointer;font-size:14px;justify-content:center;font-weight:bold}button:hover{filter:brightness(.94)}button:disabled{cursor:default;opacity:.47}nav button,.help{background:none;border:none;color:#b7c3c4;border-radius:0;padding:0 18px;height:74px}nav button.active{box-shadow:inset 0 -3px #c2fb4c;color:#c2fb4c}.help{color:white;padding:0}.hero{background:linear-gradient(108deg,#edf6d9,#def3ac);border-radius:20px;overflow:hidden;position:relative;margin:28px 0 22px;padding:35px 36px}.hero>svg{position:absolute;right:0;top:0;height:100%}.copy{position:relative}.tag,small,label{font-weight:bold;letter-spacing:1.4px;font-size:11px;text-transform:uppercase}.tag:before{content:'';background:#487837;width:8px;height:8px;border-radius:50%}h1{font:1000 italic clamp(36px,5.3vw,72px)/1 Arial;letter-spacing:-.045em;margin:13px 0 12px;transform:scaleX(.83);transform-origin:left;white-space:nowrap}.hero p{margin:0;color:#405448;font-size:15px}.grid{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(325px,1fr);gap:22px;align-items:start}section{background:white;border:1px solid #dfe4df;border-radius:17px;padding:25px;box-shadow:0 3px 5px #10242904;margin-bottom:18px}h2{font-size:21px;letter-spacing:-.7px;margin:0}p,footer{color:#657372;line-height:1.5;font-size:14px}p{margin:9px 0 21px}.badge,.num{background:#eff2ec;border-radius:7px;padding:6px 9px;font-size:13px;font-weight:bold}.num{color:#627171;font: bold 13px monospace}.entry{margin:11px 0}.entry input{width:40%;flex:1;background:#fafbf9;font-size:16px}.entry span:nth-child(3){color:#86908e}.icon{border:0;padding:6px;color:#788582}.add,.primary{width:100%;margin-top:17px}.add{border:dashed 1px #aab6ae}.primary{background:#bafb49;border:none;padding:17px;font-size:16px}.line{padding:16px 0;border-bottom:1px solid #edf0eb}.opts{display:flex;gap:4px;background:#f1f3ee;border-radius:9px;padding:3px}.opts button{padding:8px 14px;background:none;border:none}.opts .sel,.dark{background:#13282c;color:white}footer{text-align:center;padding:0 0 25px;font-size:12px}.hint{font-size:13px;text-align:center;margin:12px 0 0}.pair{padding:13px 0;border-bottom:1px solid #edf0eb;overflow-wrap:anywhere}.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.score button{flex-direction:column;background:#142c31;color:white;padding:25px 5px;overflow-wrap:anywhere}.score button+button{background:#dff6b2;color:#142c31}.score strong{font-size:clamp(60px,8vw,100px)}.score b{max-width:100%;font-size:17px}.score button:disabled{opacity:1}.win{color:#387124;background:#ecfad9;border-radius:8px;padding:10px}dialog{max-width:min(420px,94vw);border:none;border-radius:17px;padding:26px;color:inherit}dialog::backdrop{background:#081e2499}li{margin:12px 0;line-height:1.5}ul{padding-left:18px}.row>*{overflow-wrap:anywhere}input:focus{outline:2px solid #78ab36}.history{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;overflow-wrap:anywhere}.history>:last-child{text-align:right}
+@media(max-width:920px){.hero>svg{right:-80px}.grid{grid-template-columns:1fr}.hero{padding:26px}.hero p{max-width:55%}}
+@media(max-width:680px){.bar,main{padding:0 13px}.bar{height:auto;flex-wrap:wrap;padding-top:12px;gap:3px}nav{order:3;width:100%;justify-content:space-around}nav button,.help{height:46px;padding:0 6px}.brand{font-size:25px}.hero{padding:20px 15px;margin:15px 0}.hero>svg{height:80%;top:12%;right:-38px}.hero p{font-size:12px;max-width:60%}h1{font-size:8.7vw;white-space:normal;max-width:66%;margin:10px 0}.tag{font-size:9px}section{padding:17px;margin-bottom:13px}.grid{gap:0}.entry{gap:5px}.entry input{padding:13px 6px}.num{padding:5px}.icon{padding:3px}h2{font-size:19px}.row{gap:6px}.opts button{padding:8px 11px}.score b{font-size:14px}.hero{border-radius:14px}}
+</style>
+<header><div class=bar><div class=brand><svg width="36" height="36" viewBox="0 0 40 40"><circle fill="#bafb49" cx="20" cy="20" r="19"/><g fill="#11272c"><circle cx="13" cy="12" r="4"/><circle cx="26" cy="10" r="3"/><circle cx="23" cy="23" r="5"/><circle cx="8" cy="25" r="3"/><circle cx="17" cy="34" r="2.5"/><circle cx="34" cy="20" r="2"/></g></svg>Rally</div><nav></nav><button class=help onclick="rules()">ⓘ &nbsp; Rules</button></div></header>
+<main><div class=hero>
+<svg viewBox="0 0 460 210" fill="none" aria-hidden="true">
+<defs><pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#446063" stroke-width=".6"/></pattern><linearGradient id="ball" x2=".7" y2="1"><stop stop-color="#edff74"/><stop offset=".6" stop-color="#c1f528"/><stop offset="1" stop-color="#87c011"/></linearGradient></defs>
+<path d="M35 232L370 -22H497V233" fill="#c4e98a"/><path d="M80 220L395 -20M255 90L460 180M346 210L478 69M145 170L259 218" stroke="#f8ffe5" stroke-width="4"/>
+<g transform="translate(307 83) rotate(40)"><path d="M-15 60H15V201H-15Z" fill="#14272d"/><path d="M-13 106h26v93h-26Z" fill="#f9faf2"/><path d="M-13 110l26 10m-26 1l26 10m-26 1l26 10m-26 1l26 10m-26 1l26 10m-26 1l26 10m-26 1l26 10" stroke="#94a6a1" stroke-width="2"/>
+<path id="face" d="M-77 -72Q-77 -102 -46 -104H46Q77 -102 77 -72V18Q77 43 45 66L14 94H-14L-45 66Q-77 43 -77 18Z" fill="#11262c" stroke="#061419" stroke-width="8"/><use href="#face" fill="url(#mesh)" stroke="#637774" stroke-width="1.6"/><path d="M-75 14L75 -65V-47L-73 31ZM-67 42L75 -33V-28L-64 46Z" fill="#bcf640"/><path d="M-12 100H12" stroke="#bcf640" stroke-width="6"/></g>
+<g transform="translate(365 130) rotate(-25)"><ellipse cx="-6" cy="49" rx="52" ry="10" fill="#173413" opacity=".16"/><circle r="55" fill="url(#ball)"/><g fill="#436907" stroke="#dcff61" stroke-width="1.6"><circle r="9" cx="-12" cy="-8"/><circle r="8" cx="20" cy="-17"/><circle r="9" cx="11" cy="16"/><ellipse cx="-23" cy="23" rx="8" ry="7"/><ellipse cx="-9" cy="-39" rx="8" ry="5"/><ellipse cx="-41" cy="-9" rx="5" ry="8"/><ellipse cx="41" cy="7" rx="5" ry="9"/><ellipse cx="0" cy="44" rx="8" ry="4"/><ellipse cx="25" cy="-40" rx="6" ry="3" transform="rotate(20 25 -40)"/></g></g></svg>
+<div class=copy><div class=tag>Pickleball &nbsp; / &nbsp; Fixed doubles</div><h1>CHALLENGE COURT</h1><p>One court. Four straight wins. A spot in the semifinals.</p></div></div>
+<div id=app></div><footer id=save>Auto-saved on this browser</footer></main><dialog id=modal></dialog><script>
+const fresh=()=>({pairs:Array.from({length:5},()=>['','']),goal:11,margin:2,active:false,games:[],rallies:[],points:[]})
+let d=fresh(),tab=0
+try{d=JSON.parse(localStorage.challengeV1)||d}catch{}
+function persist(){try{localStorage.challengeV1=JSON.stringify(d)}catch{document.querySelector('footer').textContent='Storage unavailable. Keep this page open.'}}
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const nameOf=i=>i==null?'To be decided':d.pairs[i].map(s=>esc(s.trim())).join(' &amp; ')
+const paths=['M16 19v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 .01 8A4 4 0 0 0 9 3M17 4a4 4 0 0 1 0 7m1 2q4 0 4 6','M3 6h4m4 0h10M3 17h10m4 0h4M9 3v6m6 5v6','M4 4h16v16H4ZM4 12h16M12 4v16','M4 4h6v16H4m6-8h10M4 20h6','M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v5l3 2','M5 12h14m-6-6 6 6-6 6','M5 5l14 14M5 19L19 5']
+const icon=i=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`
+const btn=(t,a,c='',off=false)=>`<button class="${c}" onclick="${a}" ${off?'disabled':''}>${t}</button>`
+const row=(a,b,c='')=>`<div class="row ${c}">${a}${b}</div>`
+const title=(i,t)=>`<h2>${icon(i)} ${t}</h2>`
+function show(t,body,action,label){modal.innerHTML='<h2>'+t+'</h2>'+body+row(btn(action?'Cancel':'Close','modal.close()'),action?btn(label,'modal.close();'+action,'dark'):'');modal.showModal()}
+function rules(){show('Challenge Court rules','<ul><li>Register at least five fixed pairs in playing order. The first two start on court.</li><li>Every rally scores one point. Use the selected target and winning margin throughout.</li><li>The winner stays. The losing pair loses its streak and goes to the back of the queue.</li><li>Four consecutive wins qualify a pair. They leave the rotation and the next two pairs play.</li><li>After four qualifiers, play #1 vs #4, then #2 vs #3. The two winners play the final.</li></ul>')}
+function setup(){
+const options=(key,arr)=>'<div class=opts>'+arr.map(n=>btn(n,`d.${key}=${n};render()`,d[key]==n?'sel':'')).join('')+'</div>'
+return `<div class=grid><section>${row(title(0,'Register pairs'),'<span class=badge>'+d.pairs.length+' pairs</span>')}<p>Enter at least 5 pairs in playing order.</p>
+${d.pairs.map((pair,i)=>`<div class=entry><span class=num>${String(i+1).padStart(2,'0')}</span>${pair.map((s,j)=>`<input aria-label="Pair ${i+1} player ${j+1}" maxlength=32 placeholder="Player ${j+1}" value="${esc(s)}" oninput="d.pairs[${i}][${j}]=this.value;persist()">`).join('<span>&amp;</span>')}<button aria-label="Remove pair ${i+1}" class=icon onclick="removePair(${i})">${icon(6)}</button></div>`).join('')}
+${btn('＋ &nbsp; Add pair',"d.pairs.push(['','']);render();document.querySelector('.entry:last-of-type input').focus()",'add')}</section>
+<section>${title(1,'Game settings')}${row('Scoring','<b>Rally</b>','line')}${row('Play to',options('goal',[11,15,21]),'line')}${row('Win by',options('margin',[1,2]),'line')}${row('Qualify with','<b>4 straight wins</b>','line')}${row('Semifinal slots','<b>4 pairs</b>','line')}${btn('Start tournament '+icon(5),'start()','primary')}<p class=hint>Winner stays • Loser joins the queue</p></section></div>`
+}
+function removePair(i){let a='d.pairs.splice('+i+',1);render()';if(d.pairs[i].some(Boolean))show('Remove pair?','<p>'+nameOf(i)+'</p>',a,'Remove');else{d.pairs.splice(i,1);render()}}
+function start(){
+const seen=new Set(),full=[]
+for(const p of d.pairs){if(p.every(s=>!s.trim()))continue
+for(const s of p){let key=s.trim().toLowerCase();if(!key||seen.has(key))return show('Check player names','<p>Complete each pair and give every player a unique name or nickname.</p>');seen.add(key)}full.push(p)}
+if(full.length<5)return show('More pairs needed','<p>Enter at least 5 complete pairs so the fourth qualifier has an opponent.</p>')
+d.pairs=full;d.active=true;render()}
+function state(){
+let q=d.active?d.pairs.map((_,i)=>i):[],seeds=[],wins=d.pairs.map(()=>0),ko=[],log=[]
+function court(){return seeds.length<4?q.slice(0,2):ko.length===0?[seeds[0],seeds[3]]:ko.length===1?[seeds[1],seeds[2]]:[ko[0],ko[1]]}
+function stage(){return seeds.length<4?'Qualifying round':['Semifinal 1','Semifinal 2','Final','Champion'][ko.length]}
+for(let score of d.games){
+let ids=court(),side=+(score[1]>score[0]),w=ids[side],l=ids[1-side]
+log.push({ids,score,w,stage:stage()})
+if(seeds.length===4){ko.push(w);continue}
+q.splice(0,2);wins[l]=0;q.push(l)
+if(++wins[w]===4)seeds.push(w);else q.splice(side,0,w)
+}
+return {q,seeds,wins,ko,log,ids:court(),stage:stage()}}
+function tally(){let a=d.points.filter(i=>!i).length;return [a,d.points.length-a]}
+function over([a,b]){return Math.max(a,b)>=d.goal&&Math.abs(a-b)>=d.margin}
+function point(i){if(!over(tally()))d.points.push(i);render()}
+function finish(){if(!over(tally()))return;d.rallies.push(d.points);d.games.push(tally());d.points=[];render();window.scrollTo(0,0)}
+function undo(){d.games.pop();d.points=d.rallies.pop();render()}
+const list=(ids,n=false)=>ids.map((i,j)=>'<div class=pair><span class=num>'+(n?'#':'')+(j+1)+'</span>'+nameOf(i)+'</div>').join('')
+function live({q,seeds,wins,ko,log,ids,stage}){
+let score=tally(),done=over(score),winner=ids[+(score[1]>score[0])]
+return `<div class=grid><section>${ko.length===3?`<small>Tournament champion</small><h2 class=win>${nameOf(ko[2])}</h2>${btn('View bracket','tab=1;render()','primary')}`:`
+${row(title(2,stage),'<span class=badge>Game '+(log.length+1)+'</span>')}<p>Rally scoring • Play to ${d.goal} • Win by ${d.margin}</p>
+<div class=score>${ids.map((i,j)=>btn(`<b>${nameOf(i)}</b>${seeds.length<4?'<span>'+wins[i]+' / 4 straight wins</span>':''}<strong>${score[j]}</strong><span>${done?(winner===i?'Winner':'Game over'):'＋ Point'}</span>`,'point('+j+')','',done)).join('')}</div>
+${row(btn('↶ Undo point','d.points.pop();render()','',!d.points.length),done?'<b class=win>Game won</b>':'<small>Tap to score</small>')}
+${done?btn('Confirm win '+icon(5),'finish()','primary'):''}`}
+${log.length&&!d.points.length?btn('Reopen last game', "show('Reopen last game?', '<p>Restore the previous matchup and score.</p>', 'undo()', 'Reopen')",'add'):''}
+</section><div>${seeds.length<4?'<section>'+title(0,'Up next')+ (list(q.slice(2))||'<p>Both remaining pairs are on court.</p>')+'</section>':''}<section>${row(title(3,'Qualified'),'<b>'+seeds.length+' / 4</b>')}${list(seeds,true)}${btn('View bracket','tab=1;render()','add')}</section></div></div>`}
+function bracket({seeds,ko,log}){
+let matches=log.filter(x=>x.stage!=='Qualifying round')
+return '<div class=grid><div>'+[[0,3],[1,2],[0,1]].map((pair,j)=>'<section>'+title(3,['Semifinal 1','Semifinal 2','Final'][j])+pair.map((k,l)=>{let id=(j===2?ko:seeds)[k];return row('<span>'+(j===2?'SF ':'#')+(k+1)+' &nbsp; '+(id==null?(j===2?'Winner':'Pending'):nameOf(id))+'</span>','<b>'+(matches[j]?.score[l]??'–')+'</b>','line '+(id!=null&&ko[j]===id?'win':''))}).join('')+'</section>').join('')+'</div><section><small>Champion</small><h2 class=win>'+nameOf(ko[2])+'</h2><p>Seeds follow qualification order. '+seeds.length+' of 4 pairs qualified.</p>'+btn('Back to court','tab=0;render()','primary')+'</section></div>'}
+function historyView({log}){return '<section>'+title(4,'Match history')+(log.length?log.map(({stage,ids,w,score},j)=>`<div class=line><small>Game ${j+1} · ${stage}</small><div class=history style="margin-top:10px"><span>${w===ids[0]?'✓ ':''}${nameOf(ids[0])}</span><b>${score.join(' – ')}</b><span>${nameOf(ids[1])}${w===ids[1]?' ✓':''}</span></div></div>`).reverse().join(''):'<p>Confirmed games will appear here.</p>')+(d.active?btn('New tournament',"show('Start over?', '<p>This clears the scores, bracket and history. Player names stay editable.</p>', 'd={...fresh(),pairs:d.pairs};tab=0;render()', 'Start over')",'add'):'')+'</section>'}
+function render(){persist();document.querySelector('nav').innerHTML=['Court','Bracket','History'].map((t,i)=>btn(icon(i+2)+t,'tab='+i+';render()',tab===i?'active':'')).join('')
+app.innerHTML=[d.active?live:setup,bracket,historyView][tab](state())}
+render()
+
+</script></html>
