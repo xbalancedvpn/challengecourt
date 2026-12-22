@@ -3,6 +3,15 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#122328;font:15px Arial,sans-serif}header{background:#102429;color:white}main,.bar{max-width:1130px;margin:auto;padding:0 26px}.bar,nav,.row,h2,button,.brand,.entry,.pair,.tag{display:flex;align-items:center;gap:10px}.bar,.row{justify-content:space-between}.bar{height:74px}.brand{font:bold italic 29px Arial;letter-spacing:-1.6px}svg{flex-shrink:0}button,input,select{font:inherit;color:inherit;border:1px solid #dce1dd;background:white;border-radius:10px;padding:13px;min-width:0}button{cursor:pointer;font-size:14px;justify-content:center;font-weight:bold}button:hover{filter:brightness(.94)}button:disabled{cursor:default;opacity:.47}nav button,.help{background:none;border:none;color:#b7c3c4;border-radius:0;padding:0 18px;height:74px}nav button.active{box-shadow:inset 0 -3px #c2fb4c;color:#c2fb4c}.help{color:white;padding:0}.hero{background:linear-gradient(108deg,#edf6d9,#def3ac);border-radius:20px;overflow:hidden;position:relative;margin:28px 0 22px;padding:35px 36px}.hero>svg{position:absolute;right:0;top:0;height:100%}.copy{position:relative}.tag,small,label{font-weight:bold;letter-spacing:1.4px;font-size:11px;text-transform:uppercase}.tag:before{content:'';background:#487837;width:8px;height:8px;border-radius:50%}h1{font:1000 italic clamp(36px,5.3vw,72px)/1 Arial;letter-spacing:-.045em;margin:13px 0 12px;transform:scaleX(.83);transform-origin:left;white-space:nowrap}.hero p{margin:0;color:#405448;font-size:15px}.grid{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(325px,1fr);gap:22px;align-items:start}section{background:white;border:1px solid #dfe4df;border-radius:17px;padding:25px;box-shadow:0 3px 5px #10242904;margin-bottom:18px}h2{font-size:21px;letter-spacing:-.7px;margin:0}p,footer{color:#657372;line-height:1.5;font-size:14px}p{margin:9px 0 21px}.badge,.num{background:#eff2ec;border-radius:7px;padding:6px 9px;font-size:13px;font-weight:bold}.num{color:#627171;font: bold 13px monospace}.entry{margin:11px 0}.entry input{width:40%;flex:1;background:#fafbf9;font-size:16px}.entry span:nth-child(3){color:#86908e}.icon{border:0;padding:6px;color:#788582}.add,.primary{width:100%;margin-top:17px}.add{border:dashed 1px #aab6ae}.primary{background:#bafb49;border:none;padding:17px;font-size:16px}.line{padding:16px 0;border-bottom:1px solid #edf0eb}.opts{display:flex;gap:4px;background:#f1f3ee;border-radius:9px;padding:3px}.opts button{padding:8px 14px;background:none;border:none}.opts .sel,.dark{background:#13282c;color:white}footer{text-align:center;padding:0 0 25px;font-size:12px}.hint{font-size:13px;text-align:center;margin:12px 0 0}.pair{padding:13px 0;border-bottom:1px solid #edf0eb;overflow-wrap:anywhere}.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.score button{flex-direction:column;background:#142c31;color:white;padding:25px 5px;overflow-wrap:anywhere}.score button+button{background:#dff6b2;color:#142c31}.score strong{font-size:clamp(60px,8vw,100px)}.score b{max-width:100%;font-size:17px}.score button:disabled{opacity:1}.win{color:#387124;background:#ecfad9;border-radius:8px;padding:10px}dialog{max-width:min(420px,94vw);border:none;border-radius:17px;padding:26px;color:inherit}dialog::backdrop{background:#081e2499}li{margin:12px 0;line-height:1.5}ul{padding-left:18px}.row>*{overflow-wrap:anywhere}input:focus{outline:2px solid #78ab36}.history{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;overflow-wrap:anywhere}.history>:last-child{text-align:right}
 @media(max-width:920px){.hero>svg{right:-80px}.grid{grid-template-columns:1fr}.hero{padding:26px}.hero p{max-width:55%}}
 @media(max-width:680px){.bar,main{padding:0 13px}.bar{height:auto;flex-wrap:wrap;padding-top:12px;gap:3px}nav{order:3;width:100%;justify-content:space-around}nav button,.help{height:46px;padding:0 6px}.brand{font-size:25px}.hero{padding:20px 15px;margin:15px 0}.hero>svg{height:80%;top:12%;right:-38px}.hero p{font-size:12px;max-width:60%}h1{font-size:8.7vw;white-space:normal;max-width:66%;margin:10px 0}.tag{font-size:9px}section{padding:17px;margin-bottom:13px}.grid{gap:0}.entry{gap:5px}.entry input{padding:13px 6px}.num{padding:5px}.icon{padding:3px}h2{font-size:19px}.row{gap:6px}.opts button{padding:8px 11px}.score b{font-size:14px}.hero{border-radius:14px}}
+ 
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
+.pick button{background:#ecfad9;border-color:#c7e89c;color:#254d22}
+.wait{flex:1;min-width:0}.wait span{display:block;font-size:13px;color:#566764;margin-top:4px}
+.pair button{padding:11px}.score{margin-bottom:12px}.score span{font-size:13px}
+.record{display:grid;grid-template-columns:minmax(0,1fr) 60px 54px 45px;align-items:center;gap:4px;text-align:center;font-size:14px}
+.record>:first-child{text-align:left;overflow-wrap:anywhere}
+.record small{letter-spacing:.4px}.record b{color:#386323}
+dialog{overflow-wrap:anywhere}.badge{flex-shrink:0}
 </style>
 <header><div class=bar><div class=brand><svg width="36" height="36" viewBox="0 0 40 40"><circle fill="#bafb49" cx="20" cy="20" r="19"/><g fill="#11272c"><circle cx="13" cy="12" r="4"/><circle cx="26" cy="10" r="3"/><circle cx="23" cy="23" r="5"/><circle cx="8" cy="25" r="3"/><circle cx="17" cy="34" r="2.5"/><circle cx="34" cy="20" r="2"/></g></svg>Rally</div><nav></nav><button class=help onclick="rules()">ⓘ &nbsp; Rules</button></div></header>
 <main><div class=hero>
@@ -26,7 +35,7 @@ const btn=(t,a,c='',off=false)=>`<button class="${c}" onclick="${a}" ${off?'disa
 const row=(a,b,c='')=>`<div class="row ${c}">${a}${b}</div>`
 const title=(i,t)=>`<h2>${icon(i)} ${t}</h2>`
 function show(t,body,action,label){modal.innerHTML='<h2>'+t+'</h2>'+body+row(btn(action?'Cancel':'Close','modal.close()'),action?btn(label,'modal.close();'+action,'dark'):'');modal.showModal()}
-function rules(){show('Challenge Court rules','<ul><li>Register at least five fixed pairs in playing order. The first two start on court.</li><li>Every rally scores one point. Use the selected target and winning margin throughout.</li><li>The winner stays. The losing pair loses its streak and goes to the back of the queue.</li><li>Four consecutive wins qualify a pair. They leave the rotation and the next two pairs play.</li><li>After four qualifiers, play #1 vs #4, then #2 vs #3. The two winners play the final.</li></ul>')}
+function rules(){show('Challenge Court rules','<ul><li>Register at least five fixed pairs in playing order. The first two start on court.</li><li>Choose Team A wins or Team B wins to record a result without a score, or tap the scorecards to track points. Every rally scores one point. Use the selected target and winning margin throughout.</li><li>The winner stays. The losing pair loses its streak and goes to the back of the queue.</li><li>Use Skip to move an unavailable waiting pair to the back without a loss. If only one pair is waiting, Skip puts them behind the loser for one game.</li><li>History keeps total wins and losses for this tournament, including playoffs. Only qualifying streaks count toward a seed.</li><li>Four consecutive wins qualify a pair. They leave the rotation and the next two pairs play.</li><li>After four qualifiers, play #1 vs #4, then #2 vs #3. The two winners play the final.</li></ul>')}
 function setup(){
 const options=(key,arr)=>'<div class=opts>'+arr.map(n=>btn(n,`d.${key}=${n};render()`,d[key]==n?'sel':'')).join('')+'</div>'
 return `<div class=grid><section>${row(title(0,'Register pairs'),'<span class=badge>'+d.pairs.length+' pairs</span>')}<p>Enter at least 5 pairs in playing order.</p>
@@ -41,37 +50,83 @@ for(const p of d.pairs){if(p.every(s=>!s.trim()))continue
 for(const s of p){let key=s.trim().toLowerCase();if(!key||seen.has(key))return show('Check player names','<p>Complete each pair and give every player a unique name or nickname.</p>');seen.add(key)}full.push(p)}
 if(full.length<5)return show('More pairs needed','<p>Enter at least 5 complete pairs so the fourth qualifier has an opponent.</p>')
 d.pairs=full;d.active=true;render()}
-function state(){
+function state(games=d.games,skips=d.skips||[]){
+const stats=d.pairs.map(()=>({w:0,l:0,best:0}))
+function rotate(){
+ if(seeds.length===4)return
+ for(const id of skips[log.length]||[]){
+  const pos=q.indexOf(id)
+  if(pos>=2)q.push(q.splice(pos,1)[0])
+ }
+}
 let q=d.active?d.pairs.map((_,i)=>i):[],seeds=[],wins=d.pairs.map(()=>0),ko=[],log=[]
 function court(){return seeds.length<4?q.slice(0,2):ko.length===0?[seeds[0],seeds[3]]:ko.length===1?[seeds[1],seeds[2]]:[ko[0],ko[1]]}
 function stage(){return seeds.length<4?'Qualifying round':['Semifinal 1','Semifinal 2','Final','Champion'][ko.length]}
-for(let score of d.games){
-let ids=court(),side=+(score[1]>score[0]),w=ids[side],l=ids[1-side]
+for(let result of games){
+rotate()
+const score=Array.isArray(result)?result:null
+const defer=q.length===3 && skips[log.length]?.includes(q[2])
+let ids=court(),side=score?+(score[1]>score[0]):result.side,w=ids[side],l=ids[1-side]
+stats[w].w++;stats[l].l++
 log.push({ids,score,w,stage:stage()})
 if(seeds.length===4){ko.push(w);continue}
-q.splice(0,2);wins[l]=0;q.push(l)
-if(++wins[w]===4)seeds.push(w);else q.splice(side,0,w)
+q.splice(0,2);wins[l]=0;if(defer)q.unshift(l);else q.push(l)
+wins[w]++;stats[w].best=Math.max(stats[w].best,wins[w])
+if(wins[w]===4)seeds.push(w);else q.splice(side,0,w)
 }
-return {q,seeds,wins,ko,log,ids:court(),stage:stage()}}
+rotate()
+return {stats,q,seeds,wins,ko,log,ids:court(),stage:stage()}}
 function tally(){let a=d.points.filter(i=>!i).length;return [a,d.points.length-a]}
 function over([a,b]){return Math.max(a,b)>=d.goal&&Math.abs(a-b)>=d.margin}
 function point(i){if(!over(tally()))d.points.push(i);render()}
-function finish(){if(!over(tally()))return;d.rallies.push(d.points);d.games.push(tally());d.points=[];render();window.scrollTo(0,0)}
-function undo(){d.games.pop();d.points=d.rallies.pop();render()}
+function recordGame(result){
+ if(state().ko.length===3)return
+ d.rallies.push(d.points);d.games.push(result);d.points=[];render();window.scrollTo(0,0)
+}
+function finish(){if(over(tally()))recordGame(tally())}
+function pick(side){
+ if(over(tally()))return
+ const cur=state(), next=state([...d.games,{side}])
+ const w=cur.ids[side],l=cur.ids[1-side]
+ const note=cur.seeds.length<4?(next.seeds.includes(w)?'Qualified for the semifinals.':'Winner stays on court.'):''
+ const upcoming=next.ko.length===3?'Tournament champion':next.stage+' · '+next.ids.map(nameOf).join(' vs ')
+ show('Team '+ 'AB'[side]+' wins?', '<p><b>'+nameOf(w)+'</b> · '+recordText(next.stats[w])+'<br>'+note+'</p><p>'+nameOf(l)+' · '+recordText(next.stats[l])+'</p><p><b>'+upcoming+'</b></p><p>'+(d.points.length?'Partial points will be left out. ':'')+'This saves the winner without a final score.</p>', 'recordGame({side:'+side+'})','Confirm win')
+}
+function recordText(r){return r.w+'–'+r.l+' W–L'}
+function skipPair(id){
+ const {q}=state(),n=d.games.length
+ if(!q.slice(2).includes(id))return
+ show('Skip this turn?', '<p>'+nameOf(id)+(q.length===3?' will wait behind the losing pair for one game.':' will move to the back of the queue.')+' No loss will be counted.</p>', 'moveBack('+id+')','Skip turn')
+}
+function moveBack(id){
+ d.skips??=[];d.skips[d.games.length]??=[]
+ d.skips[d.games.length].push(id);render()
+}
+function waiting(queue,stats){
+ const moves=d.skips?.[d.games.length]||[]
+ return queue.map((id,j)=>{
+ const only=queue.length===1, deferred=only&&moves.includes(id)
+ return '<div class=pair><span class=num>'+(j+1)+'</span><div class=wait>'+nameOf(id)+'<span>'+recordText(stats[id])+(deferred?' · Skipping this turn':'')+'</span></div>'+((only&&!deferred)||j<queue.length-1?btn('Skip','skipPair('+id+')'):'')+'</div>'
+ }).join('')+(moves.length?btn('↶ Undo skip','d.skips[d.games.length].pop();render()','add'):'')
+}
+function undo(){if(d.skips)d.skips.length=d.games.length;d.games.pop();d.points=d.rallies.pop();render()}
 const list=(ids,n=false)=>ids.map((i,j)=>'<div class=pair><span class=num>'+(n?'#':'')+(j+1)+'</span>'+nameOf(i)+'</div>').join('')
-function live({q,seeds,wins,ko,log,ids,stage}){
+function live({stats,q,seeds,wins,ko,log,ids,stage}){
 let score=tally(),done=over(score),winner=ids[+(score[1]>score[0])]
 return `<div class=grid><section>${ko.length===3?`<small>Tournament champion</small><h2 class=win>${nameOf(ko[2])}</h2>${btn('View bracket','tab=1;render()','primary')}`:`
 ${row(title(2,stage),'<span class=badge>Game '+(log.length+1)+'</span>')}<p>Rally scoring • Play to ${d.goal} • Win by ${d.margin}</p>
-<div class=score>${ids.map((i,j)=>btn(`<b>${nameOf(i)}</b>${seeds.length<4?'<span>'+wins[i]+' / 4 straight wins</span>':''}<strong>${score[j]}</strong><span>${done?(winner===i?'Winner':'Game over'):'＋ Point'}</span>`,'point('+j+')','',done)).join('')}</div>
-${row(btn('↶ Undo point','d.points.pop();render()','',!d.points.length),done?'<b class=win>Game won</b>':'<small>Tap to score</small>')}
+<div class=score>${ids.map((i,j)=>btn(`<small>Team ${"AB"[j]}</small><b>${nameOf(i)}</b><span>${recordText(stats[i])}</span>${seeds.length<4?'<span>'+wins[i]+' / 4 straight wins</span>':''}<strong>${score[j]}</strong><span>${done?(winner===i?'Winner':'Game over'):'＋ Point'}</span>`,'point('+j+')','',done)).join('')}</div>
+ ${done?'':'<div class=pick>'+btn('Team A wins','pick(0)')+btn('Team B wins','pick(1)')+'</div>'}
+${row(btn('↶ Undo point' ,'d.points.pop();render()','',!d.points.length),done?'<b class=win>Game won</b>':'<small>Tap to score</small>')}
 ${done?btn('Confirm win '+icon(5),'finish()','primary'):''}`}
-${log.length&&!d.points.length?btn('Reopen last game', "show('Reopen last game?', '<p>Restore the previous matchup and score.</p>', 'undo()', 'Reopen')",'add'):''}
-</section><div>${seeds.length<4?'<section>'+title(0,'Up next')+ (list(q.slice(2))||'<p>Both remaining pairs are on court.</p>')+'</section>':''}<section>${row(title(3,'Qualified'),'<b>'+seeds.length+' / 4</b>')}${list(seeds,true)}${btn('View bracket','tab=1;render()','add')}</section></div></div>`}
+${log.length&&!d.points.length?btn('Reopen last game', "show('Reopen last game?', '<p>Restore the previous matchup and points. This also reverses skips made since that game.</p>', 'undo()', 'Reopen')",'add'):''}
+</section><div>${seeds.length<4?'<section>'+title(0,'Up next')+ (waiting(q.slice(2),stats)||'<p>Both remaining pairs are on court.</p>')+'</section>':''}<section>${row(title(3,'Qualified'),'<b>'+seeds.length+' / 4</b>')}${list(seeds,true)}${btn('View bracket','tab=1;render()','add')}</section></div></div>`}
 function bracket({seeds,ko,log}){
 let matches=log.filter(x=>x.stage!=='Qualifying round')
-return '<div class=grid><div>'+[[0,3],[1,2],[0,1]].map((pair,j)=>'<section>'+title(3,['Semifinal 1','Semifinal 2','Final'][j])+pair.map((k,l)=>{let id=(j===2?ko:seeds)[k];return row('<span>'+(j===2?'SF ':'#')+(k+1)+' &nbsp; '+(id==null?(j===2?'Winner':'Pending'):nameOf(id))+'</span>','<b>'+(matches[j]?.score[l]??'–')+'</b>','line '+(id!=null&&ko[j]===id?'win':''))}).join('')+'</section>').join('')+'</div><section><small>Champion</small><h2 class=win>'+nameOf(ko[2])+'</h2><p>Seeds follow qualification order. '+seeds.length+' of 4 pairs qualified.</p>'+btn('Back to court','tab=0;render()','primary')+'</section></div>'}
-function historyView({log}){return '<section>'+title(4,'Match history')+(log.length?log.map(({stage,ids,w,score},j)=>`<div class=line><small>Game ${j+1} · ${stage}</small><div class=history style="margin-top:10px"><span>${w===ids[0]?'✓ ':''}${nameOf(ids[0])}</span><b>${score.join(' – ')}</b><span>${nameOf(ids[1])}${w===ids[1]?' ✓':''}</span></div></div>`).reverse().join(''):'<p>Confirmed games will appear here.</p>')+(d.active?btn('New tournament',"show('Start over?', '<p>This clears the scores, bracket and history. Player names stay editable.</p>', 'd={...fresh(),pairs:d.pairs};tab=0;render()', 'Start over')",'add'):'')+'</section>'}
+return '<div class=grid><div>'+[[0,3],[1,2],[0,1]].map((pair,j)=>'<section>'+title(3,['Semifinal 1','Semifinal 2','Final'][j])+pair.map((k,l)=>{let id=(j===2?ko:seeds)[k];return row('<span>'+(j===2?'SF ':'#')+(k+1)+' &nbsp; '+(id==null?(j===2?'Winner':'Pending'):nameOf(id))+'</span>','<b>'+(matches[j]?.score?.[l]??(matches[j]?(matches[j].w===id?'W':'L'):null)??'–')+'</b>','line '+(id!=null&&ko[j]===id?'win':''))}).join('')+'</section>').join('')+'</div><section><small>Champion</small><h2 class=win>'+nameOf(ko[2])+'</h2><p>Seeds follow qualification order. '+seeds.length+' of 4 pairs qualified.</p>'+btn('Back to court','tab=0;render()','primary')+'</section></div>'}
+function historyView({log,stats,wins}){return (d.active?`<section>${title(0,'Team records')}<p>All games count toward W–L. Streak and best show consecutive qualifying wins.</p>
+<div class="record line"><small>Pair</small><small>W–L</small><small>Streak</small><small>Best</small></div>
+${stats.map((r,i)=>`<div class="record line"><span>${nameOf(i)}</span><b>${r.w}–${r.l}</b><span>${wins[i]}</span><span>${r.best}</span></div>`).join('')}</section>`:'')+'<section>' +title(4,'Match history')+(log.length?log.map(({stage,ids,w,score},j)=>`<div class=line><small>Game ${j+1} · ${stage}</small><div class=history style="margin-top:10px"><span>${w===ids[0]?'✓ ':''}${nameOf(ids[0])}</span><b>${score?score.join(' – '):(w===ids[0]?'W – L':'L – W')}</b><span>${nameOf(ids[1])}${w===ids[1]?' ✓':''}</span></div></div>`).reverse().join(''):'<p>Confirmed games will appear here.</p>')+(d.active?btn('New tournament',"show('Start over?', '<p>This clears the scores, bracket and history. Player names stay editable.</p>', 'd={...fresh(),pairs:d.pairs};tab=0;render()', 'Start over')",'add'):'')+'</section>'}
 function render(){persist();document.querySelector('nav').innerHTML=['Court','Bracket','History'].map((t,i)=>btn(icon(i+2)+t,'tab='+i+';render()',tab===i?'active':'')).join('')
 app.innerHTML=[d.active?live:setup,bracket,historyView][tab](state())}
 render()
